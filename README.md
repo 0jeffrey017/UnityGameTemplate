@@ -35,6 +35,10 @@ flowchart LR
 
 Title で音量、解像度、キー設定を確認します。START を押し、5秒を目安に FINISH を押すと、Result に秒数と判定が表示されます。目標時間と許容範囲は [TimingRule.cs](Assets/Game/Core/MainGame/TimingRule.cs) で変更できます。
 
+## 画面を追加する
+
+Unity を閉じ、プロジェクト直下で PowerShell 7 から `./Tools/Screen/New-Screen.ps1 Shop` を実行します。生成された `Assets/Game/Scenes/Shop.unity` を開いて再生すると、Boot 経由で Shop が開き、決定ボタンで Title に戻れます。[遷移元の接続とカスタマイズ](document/GAME_FOUNDATION.md#画面の自動生成)も確認してください。
+
 ## 使える機能
 
 | 分野 | 主な機能 |

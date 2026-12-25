@@ -28,7 +28,7 @@ if ($InPlace) {
     $items = @(
         'Assets', 'Packages', 'ProjectSettings', 'document/skills', 'document/GAME_FOUNDATION.md',
         'document/README.md', 'README.md', 'TEMPLATE.md', 'AGENTS.md', '.gitignore', '.gitattributes',
-        'New-Game.ps1', 'Tools/NuGet/.gitignore', 'Tools/NuGet/GamePackages.csproj', 'Tools/NuGet/packages.lock.json'
+        'New-Game.ps1', 'Tools/Screen', 'Tools/NuGet/.gitignore', 'Tools/NuGet/GamePackages.csproj', 'Tools/NuGet/packages.lock.json'
     )
     foreach ($item in $items) {
         $path = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot $item))

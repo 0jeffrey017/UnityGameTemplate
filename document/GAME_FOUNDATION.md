@@ -61,6 +61,23 @@ AppBootstrap、各 SceneBootstrap、各 View はそれぞれ独立した空の G
 
 各 Bootstrap は `CreatePresenter` で必要なサービスと View を渡す。MainGameBootstrap は RoundTimer を生成し、シーンごとに一度だけ Scope.RegisterTick に登録する。Presenter はシーンにアタッチしない。
 
+## 画面の自動生成
+
+Unity を閉じてプロジェクト直下で PowerShell 7 を実行する。例の Shop は英大文字で始まる半角英数字 50 文字以内の未使用名に置き換える。
+
+```powershell
+./Tools/Screen/New-Screen.ps1 Shop -WhatIf
+./Tools/Screen/New-Screen.ps1 Shop
+```
+
+1. `Assets/Game/Scenes/Shop.unity` を開いて再生する。Boot を経て表示され、BACK TO TITLE から戻れる。Canvas、決定ボタン、入力モジュール、View の参照は設定済み。
+2. 既存画面から開くには遷移元の Presenter で `Scenes.TryLoad(SceneId.Shop)` を呼ぶ。生成時は既存の画面遷移を維持する。
+3. 戻り先は `Presenter/Shop/ShopPresenter.cs` の OnAdvance、表示と操作通知は `View/Shop/ShopView.cs`、依存の追加は `Bootstrap/Scenes/ShopBootstrap.cs` で変更する。ボタンの表示文言はシーン内の Next の子にある Label で編集する。
+
+生成時に Core/Interfaces/Services.cs の SceneId 末尾と ProjectSettings/EditorBuildSettings.asset のシーン一覧に追加する。SceneId はテンプレートと同じ単一行・暗黙の連番を前提とする。独自のビルドプロファイルでシーン一覧を上書きしている場合はそちらにも登録する。
+
+共通の初期レイアウトとコードは [Tools/Screen](../Tools/Screen/) の .txt で変更できる。変更は以後の生成分に適用する。`./Tools/Screen/Test-Screen.ps1` で一時コピーを使った生成テストを実行できる。
+
 ## 拡張方法
 
 - Game.Core は純粋な C# で計算、状態、ゲームルールを扱う。Unity のシリアライズ属性は付けず、外部機能の契約には標準ライブラリと Core の型だけを使う。asmdef の noEngineReferences と overrideReferences を維持する。

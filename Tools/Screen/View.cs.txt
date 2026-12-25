@@ -1,0 +1,7 @@
+namespace Game.View
+{
+    /// <summary>__Screen__ 画面の表示と決定ボタンの操作通知を担当する。</summary>
+    public sealed class __Screen__View : SceneView
+    {
+    }
+}

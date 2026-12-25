@@ -1,0 +1,18 @@
+using Game.Core;
+using Game.View;
+
+namespace Game.Presenter
+{
+    /// <summary>__Screen__ 画面からの遷移を制御する。</summary>
+    public sealed class __Screen__Presenter : ScenePresenter
+    {
+        /// <summary>共通の画面操作に必要なサービスを受け取る。</summary>
+        public __Screen__Presenter(ISceneView sceneView, ISceneLoader scenes, IUIInput input,
+            IPauseService pause, IUIService ui) : base(sceneView, scenes, input, pause, ui)
+        {
+        }
+
+        /// <summary>決定操作でタイトルに戻る。</summary>
+        protected override void OnAdvance() => Scenes.TryLoad(SceneId.Title);
+    }
+}
